@@ -4,16 +4,16 @@
     ViewData["Title"] = "Create a Room";
 }
 
-<div class="room-page">
-    <section class="room-section create-room-panel">
+<div class="room-page card p-4 border-4 bg-translucent">
+    <section class="room-section create-room-panel px-0 pt-0">
         <h1>Create a room</h1>
         <p class="room-page-intro">Your room will be open for 24 hours.</p>
 
         <form method="post">
             <div class="mb-3">
                 <label asp-for="RoomName" class="form-label">Room name <span aria-hidden="true">*</span></label>
-                <input asp-for="RoomName" class="form-control" maxlength="80"
-                       placeholder="Enter the name of your room" required />
+                <input asp-for="RoomName" class="form-control" maxlength="80" placeholder="Enter the name of your room"
+                       required />
                 <span asp-validation-for="RoomName" class="text-danger"></span>
             </div>
 

@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@using Chats24h.Models
+@inject SignInManager<ChatUser> SignInManager
+@{
+    var navOrientation = SignInManager.IsSignedIn(User) ? "app-sidebar" : "";
+    var appShell = SignInManager.IsSignedIn(User) ? "app-shell" : "app-shell-guest";
+}
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -19,13 +25,11 @@
 </head>
 
 <body>
-    <div class="app-shell">
-        @if (!(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" && User.Identity?.IsAuthenticated != true))
-        {
-            <header class="app-sidebar">
-                <partial name="_Navigation" />
-            </header>
-        }
+    <div class="@appShell">
+        
+        <header class="@navOrientation">
+            <partial name="_Navigation" />
+        </header>
         <div class="app-content">
             <main>
                 @RenderBody()

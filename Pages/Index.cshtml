@@ -1,40 +1,79 @@
 @page
 @model IndexModel
-@{ ViewData["Title"] = User.Identity?.IsAuthenticated == true ? "Home" : "Welcome"; }
+@{
+    ViewData["Title"] = "Welcome to CHATS24h";
+}
 @if (User.Identity?.IsAuthenticated != true)
 {
-    <section class="welcome-panel">
+    <section class="col-md-6 m-auto card bg-secondary p-5">
+        <h1 class="">@ViewData["Title"]</h1>
+        <h3>Chatrooms that last 24 hours... and then they are gone FOREVER.</h3>
+        <hr>
+        <p>Register or Login to start chatting.</p>
         <div>
-            <p class="room-eyebrow">A little space to talk</p>
-            <h1>Welcome to Chats24h</h1>
-            <p>Chat rooms that last 24 hours, and then they are gone forever.</p>
-            <p>Log in or register to begin.</p>
-            <div class="d-flex flex-wrap gap-2 mt-4">
-                <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Register">Register</a>
-                <a class="btn btn-secondary" asp-area="Identity" asp-page="/Account/Login">Log in</a>
-            </div>
+            <button asp-area="Identity" asp-page="/Account/Register" type="button" class="btn btn-primary">
+                <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Register</a>
+            </button>
+            <button type="button" class="btn btn-secondary">
+                <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Login</a>
+            </button>
         </div>
     </section>
 }
 else
 {
-    <div class="room-page">
-        <h1>Home</h1>
-        <p class="room-page-intro">Your conversations, all in one place.</p>
-        <section class="room-section" aria-labelledby="my-rooms-heading">
-            <div class="room-section-heading"><h2 id="my-rooms-heading">My Rooms</h2><a asp-page="/MyRooms">View all</a></div>
-            @if (Model.MyRooms.Count == 0) { <p class="room-empty">You haven't created a room yet.</p> }
-            else { <div class="room-grid">@foreach (var room in Model.MyRooms) { <partial name="_RoomCard" model="room" /> }</div> }
-        </section>
-        <section class="room-section" aria-labelledby="recent-rooms-heading">
-            <div class="room-section-heading"><h2 id="recent-rooms-heading">Recent Rooms</h2></div>
-            @if (Model.RecentRooms.Count == 0) { <p class="room-empty">Rooms you visit will appear here.</p> }
-            else { <div class="room-grid">@foreach (var room in Model.RecentRooms) { <partial name="_RoomCard" model="room" /> }</div> }
-        </section>
-        <section class="room-section" aria-labelledby="open-rooms-heading">
-            <div class="room-section-heading"><h2 id="open-rooms-heading">Open Rooms</h2><a asp-page="/Join">View all</a></div>
-            @if (Model.OpenRooms.Count == 0) { <p class="room-empty">No open rooms yet.</p> }
-            else { <div class="room-grid">@foreach (var room in Model.OpenRooms) { <partial name="_RoomCard" model="room" /> }</div> }
-        </section>
+    <div class="room-page card p-4 bg-translucent border-4">
+        <h1 class="mb-4">Home</h1>
+        <section class="card bg-primary p-4 room-section" aria-labelledby="my-rooms-heading">
+            <div class="room-section-heading">
+                <h2 id="my-rooms-heading">My Rooms</h2><a asp-page="/MyRooms">View all</a>
+            </div>
+            @if (Model.MyRooms.Count == 0)
+            {
+                <p class="room-empty">You haven't created a room yet.</p>
+            }
+            else
+            {
+
+                <div class="room-grid">@foreach (var room in Model.MyRooms) {
+                    <partial name="_RoomCard" model="room" />
+                }
+            </div>
+        }
+    </section>
+    <section class="card bg-primary p-4 room-section" aria-labelledby="recent-rooms-heading">
+        <div class="room-section-heading">
+            <h2 id="recent-rooms-heading">Recent Rooms</h2>
+        </div>
+        @if (Model.RecentRooms.Count == 0)
+        {
+            <p class="room-empty">Rooms you visit will appear here.</p>
+        }
+        else
+        {
+
+            <div class="room-grid">@foreach (var room in Model.RecentRooms) {
+                <partial name="_RoomCard" model="room" />
+            }
+        </div>
+    }
+</section>
+<section class="card bg-primary p-4 room-section" aria-labelledby="open-rooms-heading">
+    <div class="room-section-heading">
+        <h2 id="open-rooms-heading">Open Rooms</h2><a asp-page="/Join">View all</a>
     </div>
+    @if (Model.OpenRooms.Count == 0)
+    {
+        <p class="room-empty">No open rooms yet.</p>
+    }
+    else
+    {
+
+        <div class="room-grid">@foreach (var room in Model.OpenRooms) {
+            <partial name="_RoomCard" model="room" />
+        }
+    </div>
+}
+</section>
+</div>
 }

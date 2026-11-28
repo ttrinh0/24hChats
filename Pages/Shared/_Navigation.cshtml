@@ -1,29 +1,46 @@
 @using Chats24h.Models
 @inject SignInManager<ChatUser> SignInManager
 @{
-    var homelink = SignInManager.IsSignedIn(User) ? "/Index" : "/Landing";
 }
 
-<nav class="d-flex flex-column flex-shrink-0 p-3 bg-light border-end border-5 h-100" style="width: 280px;">
+@if (SignInManager.IsSignedIn(User))
+{
+    <nav class="d-flex flex-column flex-shrink-0 p-3 bg-light border-end border-5 h-100" style="width: 280px;">
     
-    <a href="@homelink" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
-        <span class="logo px-2">CHATS<span class="logo2">24h</span></span>
-    </a>
-    <hr>
-    <ul class="nav nav-pills flex-column mb-auto">
-        <li class="nav-item">
-            <a class="btn nav-link text-dark" asp-area="" asp-page="@homelink">Home</a>
-        </li>
-        <li class="nav-item">
-            <a class="btn nav-link text-dark" asp-area="" asp-page="/MyRooms">My Rooms</a>
-        </li>
-        <li class="nav-item">
-            <a class="btn nav-link text-dark" asp-area="" asp-page="/Join">Join a Room</a>
-        </li>
-        <li class="nav-item">
-            <a class="btn nav-link text-dark" asp-area="" asp-page="/Create">Create a Room</a>
-        </li>
-    </ul>
-    <hr>
-    <partial name="_LoginPartial" />
-</nav>
+        <a href="/Index" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+            <span class="logo px-2">CHATS<span class="logo2">24h</span></span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+                <a class="btn nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+            </li>
+            <li class="nav-item">
+                <a class="btn nav-link text-dark" asp-area="" asp-page="/MyRooms">My Rooms</a>
+            </li>
+            <li class="nav-item">
+                <a class="btn nav-link text-dark" asp-area="" asp-page="/Join">Join a Room</a>
+            </li>
+            <li class="nav-item">
+                <a class="btn nav-link text-dark" asp-area="" asp-page="/Create">Create a Room</a>
+            </li>
+        </ul>
+        <hr>
+        <partial name="_LoginPartial" />
+    </nav>
+}
+else
+{
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a href="/Index" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto mx-3 link-dark text-decoration-none">
+            <span class="logo px-2">CHATS<span class="logo2">24h</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarText"
+                aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="mx-3">
+            <partial name="_LoginPartial" />
+        </div>
+    </nav>
+}
