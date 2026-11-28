@@ -17,6 +17,9 @@
   --user-colour-cyan: #16b9c5;
   --user-colour-purple: #5a2579;
   --user-colour-pink: #bd478c;
+
+  --chat-text-colour-white: #fff;
+  --chat-text-colour-block: #000;
 }
 
 .bg-translucent {
@@ -150,7 +153,6 @@ h1 {
 .room-card {
   overflow: hidden;
   color: inherit;
-  border: 1px solid #d8dfe7;
   transition:
     box-shadow 0.15s,
     transform 0.15s;
@@ -166,7 +168,7 @@ h1 {
   background: #91add0;
   display: flex;
   align-items: flex-start;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 0.6rem;
 }
 .room-card-time {
@@ -200,6 +202,7 @@ h1 {
   background: #fff;
   border-radius: 0.35rem;
 }
+
 .welcome-panel {
   min-height: calc(100vh - 5rem);
   max-width: 1050px;
