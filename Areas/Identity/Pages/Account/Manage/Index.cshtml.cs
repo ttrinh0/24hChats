@@ -2,16 +2,12 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 
 
-using System;
 using System.ComponentModel.DataAnnotations;
-using System.Text.Encodings.Web;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Chats24h.Data;
 using Chats24h.Models;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Chats24h.Areas.Identity.Pages.Account.Manage;
 
@@ -69,6 +65,12 @@ public class IndexModel : PageModel
         public string? Nickname { get; set; }
         [Display(Name = "Colour")]
         public string? Colour { get; set; }
+        [Display(Name = "Text Size")]
+        public string? Size { get; set; }
+        [Display(Name = "Status")]
+        public string? Status { get; set; }
+        [Display(Name = "Theme")]
+        public string? Theme { get; set; }
     }
 
     private async Task LoadAsync(ChatUser user)
@@ -83,6 +85,9 @@ public class IndexModel : PageModel
             PhoneNumber = phoneNumber,
             Nickname = user.Nickname,
             Colour = user.Colour,
+            Size = user.Size,
+            Status = user.Status,
+            Theme = user.ThemeOverride
         };
     }
 
@@ -129,8 +134,21 @@ public class IndexModel : PageModel
         }
         if (Input.Colour != user.Colour)
         {
-            user.Colour = Input.Colour ?? "";
+            user.Colour = Input.Colour ?? "default";
         }
+        if (Input.Size != user.Size)
+        {
+            user.Size = Input.Size ?? "default";
+        }
+        if (Input.Status != user.Status)
+        {
+            user.Status = Input.Status ?? "Online";
+        }
+        if (Input.Theme != user.ThemeOverride)
+        {
+            user.ThemeOverride = Input.Theme ?? "";
+        }
+        Console.WriteLine($"\n\n{Input.Size}\n\n");
         _context.SaveChanges();
         await _signInManager.RefreshSignInAsync(user);
         StatusMessage = "Your profile has been updated";

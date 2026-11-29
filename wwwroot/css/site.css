@@ -28,6 +28,30 @@
 
   --chat-text-colour-white: #fff;
   --chat-text-colour-black: #000;
+
+  --user-status-online: #12ff0a;
+  --user-status-away: #ffc919;
+  --user-status-offline: #979797;
+}
+
+
+.user-status {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 100%;
+  border: #000 solid 3px;
+  outline: white solid 2px;
+  margin-right: 0.5rem;
+}
+
+.online {
+  background: var(--user-status-online);
+}
+.away {
+  background: var(--user-status-away);
+}
+.offline {
+  background: var(--user-status-offline);
 }
 
 .bg-translucent {
@@ -172,7 +196,7 @@ h1 {
   transform: translateY(-2px);
 }
 .room-card-banner {
-  min-height: 95px;
+  min-height: 50px;
   background: #91add0;
   display: flex;
   align-items: flex-start;

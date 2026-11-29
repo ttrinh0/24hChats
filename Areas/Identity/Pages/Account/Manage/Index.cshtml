@@ -3,6 +3,8 @@
 @{
     ViewData["Title"] = "Profile";
     ViewData["ActivePage"] = ManageNavPages.Index;
+    var themeOverride = Model.Input.Theme;
+    var themeDefault = themeOverride == "none" ? "d-none" : $"theme-preview chat-theme-{Model.Input.Theme}";
 }
 
 <h3>@ViewData["Title"]</h3>
@@ -21,7 +23,8 @@
                 <span asp-validation-for="Input.Nickname" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3">
-                <select asp-for="Input.Colour" class="form-select" id="userColour">
+                <p class="form-label">User Colour</p>
+                <select asp-for="Input.Colour" class="form-select mt-0" id="userColour">
                     <option value="">Default</option>
                     <option value="Grey">Grey</option>
                     <option value="Red">Red</option>
@@ -33,11 +36,63 @@
                     <option value="Pink">Pink</option>
                 </select>
             </div>
-            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
+            <div class="form-floating mb-3">
+                <p class="form-label">Text Size</p>
+                <div class="form-check">
+                    <input asp-for="Input.Size" class="form-check-input" type="radio" value="default" checked="">
+                    <label class="form-check-label" asp-for="Input.Size"> Default</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Input.Size" class="form-check-input" type="radio" value="larger">
+                    <label class="form-check-label" asp-for="Input.Size">
+                        Larger
+                    </label>
+                </div>
+            </div>
+            <div class="form-floating mb-3">
+                <p class="form-label">Status</p>
+                <div class="form-check">
+                    <input asp-for="Input.Status" class="form-check-input" type="radio" value="online" checked="">
+                    <label class="form-check-label" asp-for="Input.Status"> Online</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Input.Status" class="form-check-input" type="radio" value="away">
+                    <label class="form-check-label" asp-for="Input.Status">
+                        Away
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Input.Status" class="form-check-input" type="radio" value="offline">
+                    <label class="form-check-label" asp-for="Input.Status">
+                        Offline
+                    </label>
+                </div>
+            </div>
+            <div class="form-floating mb-3">
+                <p class="form-label">Theme Override</p>
+                <div class="create-room-theme">
+                    <div>
+                        <select asp-for="Input.Theme" id="room-theme" class="form-select" aria-describedby="theme-help">
+                            <option value="none">None</option>
+                            <option value="default">Default</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="red">Red</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                    <div id="theme-preview" class="@themeDefault" aria-label="Theme preview placeholder">
+                        <div class="message-box p-2 rounded theme-inner">Preview image</div>
+                    </div>
+                </div>
+            </div>
+            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary mt-4">Save</button>
         </form>
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/theme-preview.js" asp-append-version="true"></script>
 }

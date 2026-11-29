@@ -24,6 +24,8 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
     public ChatRoom Room { get; private set; } = null!;
     public string ChatUserId { get; private set; } = null!;
     public string ChatUserColour { get; private set; } = null!;
+    public string ChatUserTextSize { get; private set; } = null!;
+    public string ThemeOverride { get; private set; } = null!;
     public bool CurrentMember { get; set; }
     public List<ChatMessage> Messages { get; private set; } = [];
     private readonly int roomMemberSize = 15;
@@ -82,6 +84,8 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
         ChatUserId = user.Id;
         Messages = messages;
         ChatUserColour = user.Colour;
+        ChatUserTextSize = user.Size;
+        ThemeOverride = user.ThemeOverride;
         CurrentMember = membership != null;
         return Page();
     }

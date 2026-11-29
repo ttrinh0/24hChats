@@ -8,7 +8,12 @@
   max-height: 95vh;
 }
 
-/* default theme */
+/* size */
+.text-larger {
+  font-size: larger !important;
+}
+
+/* themes */
 .chat-theme-default {
   background-color: var(--chat-container);
 }

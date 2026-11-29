@@ -11,12 +11,9 @@
     <div class="dropdown btn">
         <a class="d-flex align-items-center link-dark text-decoration-none" id="dropdownUser2" data-bs-toggle="dropdown"
            aria-expanded="false">
-            <strong>@chatUser?.Nickname</strong>
+            <div class="user-status @chatUser.Status"></div><strong>@chatUser?.Nickname</strong>
         </a>
         <ul class="dropdown-menu" aria-labelledby="dropdownUser2">
-            <li><button class="dropdown-item nav-link text-dark ps-3"
-                            onclick="alert('This has not been implemented yet!')">Status</button>
-            </li>
             <li><a class="dropdown-item nav-link text-dark ps-3" asp-area="Identity"
                        asp-page="/Account/Manage/Index">Settings</a>
             </li>
