@@ -40,7 +40,7 @@ connection.on("ReceiveMessage", (nickname, message, colour) => {
     hour: "2-digit",
     minute: "2-digit",
   });
-  timetag.innerText = ` ${time.substring(1)}`;
+  timetag.innerText = ` ${time}`;
 
   // Treat messages as text, never as HTML.
   item.textContent = `${message}`;

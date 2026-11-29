@@ -28,12 +28,19 @@
                 <label for="room-theme" class="form-label">Theme</label>
                 <div class="create-room-theme">
                     <div>
-                        <select id="room-theme" class="form-select" disabled aria-describedby="theme-help">
-                            <option>Default</option>
+                        <select asp-for="RoomTheme" id="room-theme" class="form-select" aria-describedby="theme-help">
+                            <option value="default">Default</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="red">Red</option>
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
                         </select>
-                        <small id="theme-help" class="text-muted">More themes coming soon.</small>
                     </div>
-                    <div class="theme-preview" aria-label="Theme preview placeholder">Preview image</div>
+                    <div id="theme-preview" class="theme-preview chat-theme-default"
+                         aria-label="Theme preview placeholder">
+                        <div class="message-box p-2 rounded theme-inner">Preview image</div>
+                    </div>
                 </div>
             </div>
 
@@ -43,5 +50,6 @@
 </div>
 
 @section Scripts {
+    <script src="~/js/theme-preview.js" asp-append-version="true"></script>
     <partial name="_ValidationScriptsPartial" />
 }

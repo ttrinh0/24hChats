@@ -5,16 +5,53 @@
   border-bottom: 8px var(--bs-border-style) var(--bs-border-color);
   border-right: 8px var(--bs-border-style) var(--bs-border-color);
   border-radius: 2rem !important;
-  background-color: var(--chat-container);
   max-height: 95vh;
 }
 
-.chat-desc-text {
-  color: var(--chat-header-text-color);
+/* default theme */
+.chat-theme-default {
+  background-color: var(--chat-container);
+}
+.chat-theme-blue {
+  background-color: var(--chat-container-blue);
+  color: var(--chat-text-colour-white);
+  border-color: var(--chat-text-colour-white);
+}
+.chat-theme-blue .message-box,
+.chat-theme-blue .message-box-theme {
+  color: var(--chat-text-colour-black);
+}
+.chat-theme-green {
+  background-color: var(--chat-container-green);
+}
+.chat-theme-red {
+  background-color: var(--chat-container-red);
+}
+.chat-theme-light {
+  background-color: var(--chat-container-light);
+}
+.chat-theme-dark {
+  background-color: var(--chat-container-dark);
+  color: var(--chat-text-colour-white);
+  border-color: var(--chat-text-colour-white);
+}
+.chat-theme-dark .message-box,
+.chat-theme-dark .message-box-theme {
+  background-color: var(--chat-background-dark);
+}
+
+.message-box {
+  background-color: var(--chat-background);
+}
+#theme-preview:not(.chat-theme-dark) .message-box-theme {
+  background-color: var(--chat-background);
+}
+
+.message-theme {
+  background-color: var(--chat-background);
 }
 
 .chat-desc-text h1 {
-  /* color: var(--chat-header-text-color); */
   font-weight: 700;
 }
 
@@ -33,6 +70,7 @@
   overflow-x: hidden;
   border-radius: 10px;
   height: 100vh;
+  border: 2px solid;
 }
 
 #action-bar {
@@ -42,12 +80,12 @@
 }
 
 #users {
-  background-color: var(--chat-container);
   width: 15%;
+  border-left: solid 3px;
 }
 
 .user-list:hover {
-  background-color: var(--chat-user-hover);
+  background-color: var(--chat-hover);
 }
 
 .chatmessage {
@@ -58,7 +96,7 @@
   font-size: small;
 }
 .chatmessage:hover {
-  background-color: var(--chatmessage-hover);
+  background-color: var(--chat-hover);
 }
 
 .message-nickname {

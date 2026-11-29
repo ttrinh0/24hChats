@@ -18,6 +18,8 @@ public class CreateModel(ApplicationDbContext db, UserManager<ChatUser> userMana
     [BindProperty]
     [StringLength(160)]
     public string? RoomDesc { get; set; }
+    [BindProperty]
+    public string RoomTheme { get; set; } = "default";
     private readonly UserManager<ChatUser> _userManager = userManager;
 
     public async Task<IActionResult> OnPostAsync()
@@ -49,6 +51,7 @@ public class CreateModel(ApplicationDbContext db, UserManager<ChatUser> userMana
             Name = RoomName,
             Description = RoomDesc,
             OwnerId = currentUser.Id,
+            Theme = RoomTheme,
             CreatedAt = now,
             ExpiresAt = now.AddHours(24)
         };

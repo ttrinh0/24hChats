@@ -1,6 +1,6 @@
 @model ChatModel
 
-<button id="chat-settings-btn" type="submit" class="btn align-self-end rounded-4" data-bs-toggle="modal"
+<button id="chat-settings-btn" type="submit" class="btn align-self-end rounded-4 btn-primary" data-bs-toggle="modal"
         data-bs-target="#chatSettingsModal">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gear-fill"
          viewBox="0 0 16 16">
@@ -35,12 +35,20 @@
                         <label for="room-theme" class="form-label">Theme</label>
                         <div class="create-room-theme">
                             <div>
-                                <select id="room-theme" class="form-select" disabled aria-describedby="theme-help">
-                                    <option>Default</option>
+                                <select asp-for="RoomTheme" id="room-theme" class="form-select"
+                                        aria-describedby="theme-help">
+                                    <option value="default">Default</option>
+                                    <option value="blue">Blue</option>
+                                    <option value="green">Green</option>
+                                    <option value="red">Red</option>
+                                    <option value="light">Light</option>
+                                    <option value="dark">Dark</option>
                                 </select>
-                                <small id="theme-help" class="text-muted">More themes coming soon.</small>
                             </div>
-                            <div class="theme-preview" aria-label="Theme preview placeholder">Preview image</div>
+                            <div id="theme-preview" class="theme-preview chat-theme-@Model.RoomTheme"
+                                 aria-label="Theme preview placeholder">
+                                <div class="message-box-theme p-2 rounded theme-inner">Preview image</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -59,3 +67,4 @@
         </div>
     </div>
 </div>
+

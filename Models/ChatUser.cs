@@ -7,4 +7,5 @@ public class ChatUser : IdentityUser
 {
     public string Nickname { get; set; } = "";
     public string Colour { get; set; } = "";
+    public string Size { get; set; } = "";
 }

@@ -1,25 +1,33 @@
 :root {
   --chat-background: #f4f5f6;
+  --chat-background-dark: #333333;
   --chatmessage-hover: #e4e4e4;
   --logo-font: "Changa One", sans-serif;
   --logo-color: #000000;
   --logo-color2: #00bfff;
+
   --chat-container: #f772c4;
-  --chat-user-hover: #e659b0;
+  --chat-container-blue: #1c43c2;
+  --chat-container-green: #44bb40;
+  --chat-container-red: #d63939;
+  --chat-container-light: #e9e7e5;
+  --chat-container-dark: #2c2c2c;
+
+  --chat-hover: rgba(0, 0, 0, 0.1);
   --chat-header-text-color: #000000;
 
   --user-colour-default: #000;
-  --user-colour-grey: #585858;
-  --user-colour-red: #8a0000;
-  --user-colour-orange: #c26519;
-  --user-colour-green: #1d8649;
+  --user-colour-grey: #a0a0a0;
+  --user-colour-red: #c70303;
+  --user-colour-orange: #f18227;
+  --user-colour-green: #21c264;
   --user-colour-blue: #162180;
-  --user-colour-cyan: #16b9c5;
-  --user-colour-purple: #5a2579;
-  --user-colour-pink: #bd478c;
+  --user-colour-cyan: #11d8ce;
+  --user-colour-purple: #874ae9;
+  --user-colour-pink: #f052ae;
 
   --chat-text-colour-white: #fff;
-  --chat-text-colour-block: #000;
+  --chat-text-colour-black: #000;
 }
 
 .bg-translucent {
@@ -248,10 +256,15 @@ h1 {
   width: 150px;
   height: 100px;
   background: #e3e6ea;
-  color: #626b76;
   border-radius: 0.35rem;
+  border: 2px solid black;
   font-size: 0.875rem;
 }
+
+.theme-inner {
+  border: 2px solid;
+}
+
 .create-success {
   padding-top: 2rem;
 }

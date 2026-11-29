@@ -19,11 +19,14 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
     [BindProperty]
     [StringLength(160)]
     public string RoomDesc { get; set; } = null!;
+    [BindProperty]
+    public string RoomTheme { get; set; } = null!;
     public ChatRoom Room { get; private set; } = null!;
     public string ChatUserId { get; private set; } = null!;
     public string ChatUserColour { get; private set; } = null!;
     public bool CurrentMember { get; set; }
     public List<ChatMessage> Messages { get; private set; } = [];
+    private readonly int roomMemberSize = 15;
     private readonly UserManager<ChatUser> _userManager = userManager;
 
     public async Task<IActionResult> OnGetAsync(Guid? roomId)
@@ -61,7 +64,7 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
             return Forbid();
         }
         var membership = await db.ChatMembers.FindAsync(user.Id, room.Id);
-        if (membership is null && room.ChatMembers.Count <= 15)
+        if (membership is null && room.ChatMembers.Count < roomMemberSize)
         {
             membership = new ChatMember { UserId = user.Id, RoomId = room.Id, JoinedAt = now };
             db.ChatMembers.Add(membership);
@@ -74,6 +77,7 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
         await db.SaveChangesAsync();
         RoomName = room.Name;
         RoomDesc = room.Description;
+        RoomTheme = room.Theme;
         Room = room;
         ChatUserId = user.Id;
         Messages = messages;
@@ -101,6 +105,7 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
         {
             room.Name = RoomName;
             room.Description = RoomDesc;
+            room.Theme = RoomTheme;
             db.ChatRooms.Update(room);
 
             await db.SaveChangesAsync();
