@@ -1,7 +1,10 @@
 ﻿@page "{roomId:guid?}"
 @model ChatModel
 @{
-    @* ViewData["Title"] = Model.Room.Name; *@
+    var currentMember = Model.CurrentMember;
+    string buttonStyle = currentMember ? "" : "disabled";
+    string formDisable = currentMember ? "" : "disableChat";
+    string messagePlaceholder = currentMember ? "Write a message…" : "You must be a member of the chatroom to send a message.";
 }
 
 <section id="chatroom" class="justify-content-center container">
@@ -39,11 +42,11 @@
 
             </div>
             <div id="action-bar" class="mt-3 mx-4">
-                <form id="messageForm" class="d-flex gap-2">
+                <form id="messageForm" class="d-flex gap-2 @formDisable">
                     <label for="messageInput" class="visually-hidden">Message</label>
                     <input id="messageInput" role="textbox" class="form-control" maxlength="2000" autocomplete="off"
-                           placeholder="Write a message…" />
-                    <button id="sendButton" type="submit" class="btn btn-primary" disabled>
+                           placeholder="@messagePlaceholder" @buttonStyle />
+                    <button id="sendButton" type="submit" class="btn btn-primary @buttonStyle" disabled>
                         Send
                     </button>
                 </form>

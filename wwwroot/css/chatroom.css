@@ -18,6 +18,10 @@
   font-weight: 700;
 }
 
+.disableChat {
+  pointer-events: none;
+}
+
 .chat-desc-text h2 {
   font-weight: 600;
 }

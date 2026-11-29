@@ -22,6 +22,7 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
     public ChatRoom Room { get; private set; } = null!;
     public string ChatUserId { get; private set; } = null!;
     public string ChatUserColour { get; private set; } = null!;
+    public bool CurrentMember { get; set; }
     public List<ChatMessage> Messages { get; private set; } = [];
     private readonly UserManager<ChatUser> _userManager = userManager;
 
@@ -60,7 +61,7 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
             return Forbid();
         }
         var membership = await db.ChatMembers.FindAsync(user.Id, room.Id);
-        if (membership is null)
+        if (membership is null && room.ChatMembers.Count <= 15)
         {
             membership = new ChatMember { UserId = user.Id, RoomId = room.Id, JoinedAt = now };
             db.ChatMembers.Add(membership);
@@ -68,7 +69,7 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
         }
         else
         {
-            membership.JoinedAt = now;
+            membership?.JoinedAt = now;
         }
         await db.SaveChangesAsync();
         RoomName = room.Name;
@@ -77,6 +78,7 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
         ChatUserId = user.Id;
         Messages = messages;
         ChatUserColour = user.Colour;
+        CurrentMember = membership != null;
         return Page();
     }
 

@@ -17,10 +17,12 @@ public class JoinModel(ApplicationDbContext db) : PageModel
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var now = DateTimeOffset.UtcNow;
         RecentRooms = await db.ChatRooms.AsNoTracking().Include(r => r.Owner)
+            .Include(r => r.ChatMembers)
             .Where(r => r.ExpiresAt > now && r.ChatMembers.Any(m => m.UserId == userId))
             .OrderByDescending(r => r.ChatMembers.Where(m => m.UserId == userId).Select(m => m.JoinedAt).First())
             .Take(3).ToListAsync();
         OpenRooms = await db.ChatRooms.AsNoTracking().Include(r => r.Owner)
+            .Include(r => r.ChatMembers)
             .Where(r => r.ExpiresAt > now).OrderByDescending(r => r.CreatedAt).ToListAsync();
     }
 }

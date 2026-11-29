@@ -15,7 +15,9 @@ public class MyRoomsModel(ApplicationDbContext db) : PageModel
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var now = DateTimeOffset.UtcNow;
-        Rooms = await db.ChatRooms.AsNoTracking().Include(r => r.Owner)
+        Rooms = await db.ChatRooms.AsNoTracking()
+            .Include(r => r.Owner)
+            .Include(r => r.ChatMembers)
             .Where(r => r.OwnerId == userId && r.ExpiresAt > now)
             .OrderByDescending(r => r.CreatedAt).ToListAsync();
     }
