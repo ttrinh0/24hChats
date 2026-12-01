@@ -5,7 +5,7 @@
 }
 
 <div class="container">
-    <div class="col-md-6 m-auto card bg-primary p-4">
+    <div class="col-md-6 m-auto card bg-secondary p-4">
         <h1>@ViewData["Title"]</h1>
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
             <h2>Create a new account.</h2>
@@ -13,7 +13,7 @@
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating mb-3">
                 <input asp-for="Input.Nickname" class="form-control" autocomplete="nickname" aria-required="true"
-                       placeholder="nickname" />
+                       placeholder="nickname" maxlength="32" />
                 <label asp-for="Input.Nickname">Nickname</label>
                 <span asp-validation-for="Input.Nickname" class="text-danger"></span>
             </div>

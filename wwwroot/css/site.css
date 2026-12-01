@@ -34,14 +34,18 @@
   --user-status-offline: #979797;
 }
 
-
 .user-status {
+  flex: none;
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 100%;
   border: #000 solid 3px;
   outline: white solid 2px;
   margin-right: 0.5rem;
+}
+
+svg {
+  flex: none;
 }
 
 .online {

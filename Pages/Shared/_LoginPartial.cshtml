@@ -9,24 +9,26 @@
 @if (SignInManager.IsSignedIn(User))
 {
     <div class="dropdown btn">
-        <a class="d-flex align-items-center link-dark text-decoration-none" id="dropdownUser2" data-bs-toggle="dropdown"
-           aria-expanded="false">
-            <div class="user-status @chatUser.Status"></div><strong>@chatUser?.Nickname</strong>
-        </a>
-        <ul class="dropdown-menu" aria-labelledby="dropdownUser2">
-            <li><a class="dropdown-item nav-link text-dark ps-3" asp-area="Identity"
-                       asp-page="/Account/Manage/Index">Settings</a>
-            </li>
-            <li>
-                <hr class="dropdown-divider">
-            </li>
-            <li>
-                <form class="dropdown-item" asp-area="Identity" asp-page="/Account/Logout"
-                      asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
-                    <button type="submit" class="nav-link text-dark">Logout</button>
-                </form>
-            </li>
-        </ul>
+        <div class="overflow-hidden">
+            <a class="d-flex align-items-center link-dark text-decoration-none " id="dropdownUser2"
+               data-bs-toggle="dropdown" aria-expanded="false">
+                <div class="user-status @chatUser?.Status"></div><strong>@chatUser?.Nickname</strong>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="dropdownUser2">
+                <li><a class="dropdown-item nav-link text-dark ps-3" asp-area="Identity"
+                           asp-page="/Account/Manage/Index">Settings</a>
+                </li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li>
+                    <form class="dropdown-item" asp-area="Identity" asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
+                        <button type="submit" class="nav-link text-dark">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
     </div>
 }
 else
