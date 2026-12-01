@@ -1,0 +1,36 @@
+# Builds the app and deploys it to Azure App Service on every push to main.
+# Setup: add the Web App's publish profile as the repo secret
+# AZURE_WEBAPP_PUBLISH_PROFILE, and set AZURE_WEBAPP_NAME below.
+# Database migrations are NOT run here; apply them separately (migrate.sql).
+
+name: Deploy to Azure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  AZURE_WEBAPP_NAME: 24hChats
+  DOTNET_VERSION: '10.0.x'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Publish
+        run: dotnet publish Chats24h.csproj -c Release -o ${{ runner.temp }}/app
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ${{ runner.temp }}/app
