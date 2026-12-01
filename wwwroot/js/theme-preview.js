@@ -3,7 +3,7 @@ const themePreview = document.getElementById("theme-preview");
 
 themeDropdown.addEventListener("change", (e) => {
   var colour = themeDropdown.value;
-  if (colour === "none") {
+  if (colour === "off") {
     themePreview.classList = `d-none`;
     return;
   }

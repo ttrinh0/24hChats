@@ -7,7 +7,7 @@
     string messagePlaceholder = currentMember ? "Write a message…" : "You must be a member of the chatroom to send a message.";
     string textSize = Model.ChatUserTextSize == "default" ? "" : "text-larger";
     string theme = @Model.Room.Theme;
-    if (Model.ThemeOverride != "none")
+    if (Model.ThemeOverride != "off")
     {
         theme = Model.ThemeOverride;
     }
