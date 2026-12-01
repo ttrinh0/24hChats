@@ -68,6 +68,10 @@
   font-weight: 600;
 }
 
+.deleteHide {
+  display: none;
+}
+
 #message-box {
   overflow: scroll;
   scrollbar-width: thin;

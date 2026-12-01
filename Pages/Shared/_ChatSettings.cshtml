@@ -53,19 +53,32 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Save changes</button>
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <div>
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
                 </div>
             </form>
-            <hr />
+            <hr>
             <form asp-page-handler="Delete" method="post" class="m-auto mb-3">
+                <button id="deleteButton" type="button" class="btn btn-danger">Delete Room</button>
                 <input asp-for="RoomDesc" type="name" class="form-control" value="@Model.Room.Description" hidden />
                 <input asp-for="RoomTheme" type="name" class="form-control" value="@Model.Room.Theme" hidden />
                 <input asp-for="RoomName" type="name" class="form-control" value="@Model.Room.Name"
                        placeholder="Enter Chatroom Name" hidden />
-                <button type="submit" class="btn btn-danger">Delete Room</button>
-            </form>
+                <button id="deleteButtonConfirm" type="submit" class="btn btn-danger deleteHide">Confirm Delete
+                    Room</button>
+                </form>
+            </div>
         </div>
     </div>
-</div>
 
+    <script>
+        let deleteButton = document.getElementById("deleteButton");
+        let deleteButtonConfirm = document.getElementById("deleteButtonConfirm");
+        deleteButton.addEventListener("click", () => {
+            deleteButton.classList = "deleteHide";
+            deleteButtonConfirm.classList = "btn btn-danger";
+        })
+
+    </script>
