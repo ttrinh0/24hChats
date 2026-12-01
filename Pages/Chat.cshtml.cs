@@ -132,10 +132,8 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
         if (ModelState.IsValid)
         {
             db.ChatRooms.Remove(room);
-
             await db.SaveChangesAsync();
         }
-        Console.WriteLine($"\n\n1{RoomName}1\n\n");
         return RedirectToPage("/Index");
     }
 }

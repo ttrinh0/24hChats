@@ -60,6 +60,7 @@
             <hr />
             <form asp-page-handler="Delete" method="post" class="m-auto mb-3">
                 <input asp-for="RoomDesc" type="name" class="form-control" value="@Model.Room.Description" hidden />
+                <input asp-for="RoomTheme" type="name" class="form-control" value="@Model.Room.Theme" hidden />
                 <input asp-for="RoomName" type="name" class="form-control" value="@Model.Room.Name"
                        placeholder="Enter Chatroom Name" hidden />
                 <button type="submit" class="btn btn-danger">Delete Room</button>
