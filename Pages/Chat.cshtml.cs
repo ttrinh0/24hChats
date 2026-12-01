@@ -98,6 +98,10 @@ public class ChatModel(ApplicationDbContext db, UserManager<ChatUser> userManage
         {
             return NotFound();
         }
+        if (currentUser.Id != room.OwnerId)
+        {
+            return RedirectToPage();
+        }
 
         if (string.IsNullOrWhiteSpace(RoomName))
         {
